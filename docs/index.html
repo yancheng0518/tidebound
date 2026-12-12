@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23092b45'/%3E%3Cpath d='M16 2L20 12L30 16L20 20L16 30L12 20L2 16L12 12Z' fill='%23ffd558'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="./assets/cover.png">
+<meta name="description" content="潮汐岛 TIDEBOUND 是一款原创 3D 平台冒险游戏。用键鼠在三条海岛航线上跳跃、寻宝，点亮灯塔。">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>潮汐岛 · TIDEBOUND</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;--yellow:#ffd558;--navy:#092b45;--foam:#73ffe3;--dim:#b4ccdc;color:white;background:#102a3a;user-select:none;font-size:clamp(13px,1.15vw,19px)}
+*{box-sizing:border-box}body{margin:0;overflow:hidden}button{font:inherit;font-weight:750;color:inherit;border:0;cursor:pointer;padding:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:.56em;transition:background .16s,transform .16s,box-shadow .16s,filter .16s}button:hover{filter:brightness(1.13);transform:translateY(-2px)}button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid white;outline-offset:5px}
+[hidden]{display:none!important}svg{width:1.33em;height:1.33em;flex-shrink:0;vertical-align:middle}
+canvas,.fill,#cover:before{display:block;position:fixed;inset:0;width:100%;height:100%}
+#cover{background-image:url(./assets/cover.png);background-position:center;background-size:cover}
+#cover:before{content:'';background:linear-gradient(180deg,#05223845,transparent 34%,transparent 60%,#061d32ab 100%),radial-gradient(ellipse at center,transparent 55%,#0b355734)}
+#menu{display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:8.2vh 0 5.7vh;text-align:center}
+.logo{position:relative;isolation:isolate;filter:drop-shadow(0 .44rem .11rem #10304459);transform:rotate(-4deg);font-size:min(10vw,16vh);line-height:1.06}
+.logo h1{position:relative;margin:0;font-weight:1000;font-family:"Microsoft YaHei","Microsoft YaHei UI",sans-serif;letter-spacing:.055em;transform:skew(-8deg);font-size:1em;-webkit-text-stroke:.012em #fffdf0;color:#fffdf0;text-shadow:0 .022em 0 #ffe39c}
+.logo h1:before{content:'潮汐岛';position:absolute;inset:0;z-index:-1;color:#0d3853;-webkit-text-stroke:.089em #0d3853;text-shadow:0 .092em #0d3853}
+.logo h1 i{font-style:normal;color:#ffdc60;-webkit-text-stroke-color:#ffdc60;text-shadow:0 .023em #ec8c32}
+.logo .ribbon{position:relative;z-index:-2;margin:.27em auto 0;display:flex;align-items:center;justify-content:center;gap:.85em;letter-spacing:.32em;font:1000 .171em/1.7 "Segoe UI",sans-serif;font-style:italic;transform:skew(-9deg);background:#0d3853;width:92%;border-radius:.25em 0 .25em 0;box-shadow:0 .09em #fff9d0;color:#fffef1;text-indent:.24em}
+.ribbon:before,.ribbon:after{content:'';width:.42em;height:.42em;transform:rotate(45deg);background:var(--yellow)}
+.spark{position:absolute;color:#ffdf68;filter:drop-shadow(0 2px #914413);font-size:.42em;right:-.53em;top:-.04em}
+.spark:nth-child(2){font-size:.24em;right:-1.32em;top:-.7em;color:white}
+.gulls{width:.94em;height:.55em;position:absolute;left:-.58em;top:-.18em;transform:rotate(-5deg)}
+#menuNav{display:flex;align-items:center;flex-direction:column;gap:1.68rem}
+.primary{color:#192f3f;padding:.72em 1.36em;min-width:11em;border-radius:4em;font-weight:900;letter-spacing:.045em;background:linear-gradient(#ffed91,#ffca39 86%);border:.13em solid #fffae0;box-shadow:0 .2em #d87c20,0 .32em .76em #041d355e;text-shadow:0 1px #fff7cb}
+.primary:hover{box-shadow:0 .27em #d87c20,0 .47em 1.2em #041d356e;transform:translateY(-3px)}
+#begin{font-size:clamp(20px,3.1vh,35px);min-width:11.1em;gap:.86em;padding:.64em 1.34em}
+#begin svg{width:.95em;height:.95em}
+.row,.tools{display:flex;align-items:center;justify-content:center;gap:.85rem}
+.tools{position:fixed;right:2.3vw;top:3.7vh;gap:.69rem;z-index:6}
+.round,.glass{border:1px solid #fff5;box-shadow:0 3px 15px #051a3229,inset 0 1px 1px #fff1;background:linear-gradient(125deg,#072a42de,#05213abb);backdrop-filter:blur(12px);border-radius:3rem}
+.round{width:2.74rem;height:2.74rem}
+.round:hover,.glass:hover{background-color:#136984}
+button.glass{padding:.73em 1.38em}
+#shade{background:linear-gradient(180deg,#00182e42,transparent 21%,transparent 75%,#021c3530);pointer-events:none}
+#hud{pointer-events:none;font-weight:750}
+#stats{position:absolute;top:3.7vh;left:2.3vw;display:flex;align-items:center;gap:.53rem}
+.chip{display:flex;gap:.47rem;align-items:center;height:2.73rem;padding:0 1rem;border-radius:3rem;background:#061e33cc;box-shadow:0 2px 12px #06163029,inset 0 1px #fff4;border:1px solid #ffffff38;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #0006}
+#life{gap:.17rem}#life svg{color:#ff655e;width:1.48rem;height:1.48rem;filter:drop-shadow(0 2px 0 #912a24)}
+#life .lost{color:#456074;filter:none}
+#stats b{font-size:1.12em}#stats small{color:#aec6d8}
+#coinIcon{color:var(--yellow)}#gemIcon{color:#60fbed}
+#course{position:absolute;left:50%;transform:translateX(-50%);top:3.55vh;display:flex;flex-direction:column;align-items:center;gap:.63rem;min-width:13rem}
+#courseName{font-size:1.15rem;text-shadow:0 1px 4px #00172b,0 1px 10px #00172bcc;letter-spacing:.085em}
+#bar{position:relative;width:88%;height:.32rem;border-radius:2rem;background:#0a284a85;box-shadow:0 0 0 1px #ffffff73}
+#meter{background:#ffdc5d;width:0;height:100%;border-radius:2rem}
+#meter:after{content:"";float:right;width:.65rem;height:.65rem;border-radius:4rem;background:#fffaf0;box-shadow:0 0 7px #ffbd2a;transform:translate(50%,-25%)}
+#timeBox{position:absolute;right:calc(2.3vw + 10.35rem);top:3.7vh;font-size:1.05rem}
+#timeBox.alert{background:#a63023e6}
+#skills{position:absolute;left:2.4vw;bottom:4.5vh;display:flex;gap:.5em}
+#skills .chip{font-size:.87em;height:2.42rem}
+#skills svg{color:var(--foam)}
+#skills .spent{opacity:.57;filter:grayscale(1)}
+#hint,#toast{position:absolute;left:50%;transform:translateX(-50%);bottom:4.2vh;padding:.73em 1.38em;border-radius:3em;background:#051d32dc;box-shadow:inset 0 1px #fff3,0 3px 14px #08172a25;white-space:nowrap;letter-spacing:.025em;font-size:.94rem}
+#hint b{color:#ffdc5d}
+#toast{bottom:auto;top:15%;color:#ffecaa;font-size:1.05rem;animation:fadeIn .16s ease}
+#notice{position:absolute;right:2.5vw;bottom:4.8vh;font-size:.81em;text-shadow:0 1px 4px #00192f,0 2px 8px #00192f}
+#hit{pointer-events:none;box-shadow:inset 0 0 11vw #ff4a2b;opacity:0}
+#overlay{display:flex;align-items:center;justify-content:center;background:#0317298a;backdrop-filter:blur(8px);z-index:8}
+.panel{padding:2.3rem 2.46rem 2.46rem;background:linear-gradient(145deg,#153e56f7,#081f37fb);box-shadow:0 24px 84px #00182769,inset 0 1px #fff3;border:1px solid #acd5e73b;border-radius:1.62rem;text-align:center;position:relative;width:min(32rem,92vw);max-height:94vh;overflow:auto;animation:fadeIn .2s ease}
+.panel.wide{width:min(43rem,94vw)}
+.panel .close{position:absolute;top:1.16rem;right:1.36rem;font-size:1.12em;width:2.12em;height:2.12em;border-radius:50%;background:#ffffff14}
+.kicker{text-transform:uppercase;letter-spacing:.25em;color:var(--foam);font-size:.77em;font-weight:800}
+h2{margin:.22em 0 .75em;font-size:2.18rem;letter-spacing:.055em}
+.panel .primary{font-size:1.15em;width:100%;padding:.72em}
+.menuStack{display:grid;gap:.94rem}
+.menuStack .glass{padding:.89rem 1.1rem;border-color:#a7d2e33d;background:#1c455e}
+.menuStack .glass:hover{background:#235770}
+.panel p{font-size:.92em;line-height:1.8;color:#d0dfeb;margin:1.15em 0}
+.modes{background:#051d32;border-radius:1em;display:flex;padding:.27rem;gap:.3em}
+.modes button{flex:1;padding:.61rem .43rem;font-size:.96em;color:#b3cadd;border-radius:.85em}
+.modes .selected{background:#236179;color:white}
+.stage{display:flex;justify-content:flex-start;text-align:left;background:linear-gradient(108deg,#237879,#143e53);border:1px solid #77cec44d;border-radius:1em;width:100%;padding:1em 1.3em;gap:1.1em;margin-top:.8em}
+.stage.dusk{background:linear-gradient(108deg,#96472c,#583545);border-color:#fcbd8540}
+.stage.night{background:linear-gradient(108deg,#394787,#263056);border-color:#869aff40}
+.stage strong{font-size:1.4em}.stage>svg:first-child{width:2.2rem;height:2.2rem;color:#ffe497}
+.stage small{display:block;color:#fff9dfd9;margin-top:.42em;font-weight:550;font-size:.83rem}
+.stage .right{margin-left:auto;color:#ffdc63;white-space:nowrap}
+.stage:disabled{filter:grayscale(.5);opacity:.66;cursor:default;transform:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1.18rem;text-align:left;font-size:.97em;padding:1.05rem 0 1.5rem;border-top:1px solid #fff2;border-bottom:1px solid #fff2}
+.grid>div{display:flex;gap:.3em;align-items:center;justify-content:space-between}
+kbd{display:inline-block;padding:.16em .6em .23em;min-width:1.9em;color:#ffefbc;font:700 .91em/1.6 "Segoe UI","Microsoft YaHei",sans-serif;text-align:center;background:#01172d8c;box-shadow:0 2px #fff3,inset 0 1px #fff1;border:1px solid #fff2;border-radius:.44rem}
+.legend{margin-top:1.3rem;display:grid;grid-template-columns:1fr 1fr;gap:.8rem;text-align:left;font-size:.88rem;color:#cce6f2}
+.legend svg{margin-right:.62em;color:var(--yellow)}
+.medals{display:flex;flex-direction:column;gap:.51rem;margin:1.15rem 0 1.66rem;text-align:left}
+.medals div{display:flex;align-items:center;gap:.65em;color:var(--dim);font-size:1.03rem;background:#071d3299;padding:.67em .98em;border-radius:.68em}
+.medals span{margin-left:auto;font-weight:700;color:white}
+.medals .won svg{color:#ffcf42;fill:#ffcf42}
+#wait{display:grid;place-content:center;text-align:center;background:#03172bd4;backdrop-filter:blur(8px);z-index:12}
+#wait svg{width:3.4em;height:3.4em;color:var(--yellow);margin:0 auto 1rem;animation:turn 3s linear infinite}
+#wait strong{font-size:1.26rem}#wait p{color:var(--dim);font-size:.93rem}
+@keyframes turn{to{transform:rotate(360deg)}}@keyframes fadeIn{from{opacity:0;scale:.98}}
+@media(max-width:1000px){#stats{gap:.35em}.chip{padding:0 .69em}#course{top:10.5vh}#notice{display:none}#skills{bottom:auto;top:calc(3.7vh + 3.3rem)}#toast{top:21%}}
+@media(max-width:700px){#full{display:none}#timeBox{top:calc(3.7vh + 3.3rem);right:2vw}.grid,.legend{grid-template-columns:1fr}#course{top:18%}#hint{font-size:11px;white-space:normal;width:max-content;max-width:90vw}.logo{font-size:20vw}#menu{padding-top:18vh}.panel{padding:2rem 1.2rem}.stage{padding:1rem .7rem;gap:.66em}.stage strong{font-size:1.14em}}
+@media(max-height:500px){.logo{font-size:15vh}#menuNav{gap:1rem}#begin{font-size:17px}.panel{padding:1.3rem 1.7rem}.panel h2{font-size:1.53em}#course{display:none}}
+.skins{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.68rem .85rem;border-radius:1em;margin-top:1rem;background:#06182d7a;text-align:left}
+.skins small{font-size:.76rem;color:#bddbe6}.skins strong{display:block;font-size:.93rem}.skins .row{gap:.46em}
+.skin{border-radius:50%;height:1.98em;width:1.98em;font-size:.91em;box-shadow:inset 0 -5px 2px #001b323d,inset 0 3px 2px #fff7;border:2px solid #fff5;font-weight:800;color:#fff;text-shadow:0 1px 2px #122b3a}
+.skin.picked{outline:2px solid #fff;outline-offset:2px}.skin:disabled{transform:none;color:white;filter:saturate(.62);box-shadow:inset 0 0 1rem .5rem #06182d9e;cursor:default}
+.skin svg{width:.91em;height:.91em}#dialog .menuStack .skins{margin:0}
+@media(max-width:500px){.skins{flex-direction:column;text-align:center}.skins .row{margin-top:.35rem}}
+</style>
+<body>
+<canvas id="world"></canvas>
+<div id="cover" class="fill"></div>
+<main id="menu" class="fill">
+ <div class="logo">
+   <svg class="gulls" viewBox="0 0 106 64" fill="ivory"><path d="M0 13Q24 4 41 25Q53 8 79 15Q54 14 41 36Q23 15 0 13M56 5Q69 -3 81 6Q91 0 105 3Q91 5 81 14Q70 5 56 5"/></svg>
+   <span class="spark">✦</span><span class="spark">✦</span>
+   <h1>潮汐<i>岛</i></h1>
+   <div class="ribbon">TIDEBOUND</div>
+ </div>
+ <nav id="menuNav">
+  <button id="begin" class="primary" data-action="begin"></button>
+  <div class="row"><button class="glass" data-action="map" data-icon="map">选择航线</button><button class="glass" data-action="help" data-icon="pad">操作指南</button></div>
+ </nav>
+</main>
+<div id="shade" class="fill" hidden></div>
+<div id="hud" class="fill" hidden>
+ <div id="stats"><div id="life" class="chip"></div>
+ <div class="chip"><span id="coinIcon" data-icon="coin"></span><b id="money">0</b></div>
+ <div class="chip"><span id="gemIcon" data-icon="gem"></span><b id="jewels">0</b><small>/ 3</small></div></div>
+ <div id="course"><div id="courseName"></div><div id="bar"><div id="meter"></div></div></div>
+ <div id="timeBox" class="chip" data-icon="timer"><b id="time"></b></div>
+ <div id="skills"><div class="chip" data-icon="wing" id="wing">二段跳</div><div class="chip" data-icon="bolt" id="boost">冲刺</div><div class="chip" id="armor" data-icon="shield" hidden>护盾</div></div>
+ <div id="toast" hidden></div><div id="hint"></div><div id="notice">Esc　暂停　 /　 C　镜头回正</div>
+</div>
+<div id="hit" class="fill"></div>
+<div class="tools"><button class="round" id="sound" data-action="audio" aria-label="声音" title="声音 M"></button><button id="full" class="round" data-icon="full" data-action="full" title="切换全屏 F" aria-label="全屏"></button><button class="round" id="pause" data-action="pause" data-icon="pause" title="暂停 Esc" aria-label="暂停" hidden></button></div>
+<div id="overlay" class="fill" hidden><div id="dialog" class="panel" role="dialog" aria-modal="true"></div></div>
+<div id="wait" class="fill" hidden><span data-icon="compass"></span><strong id="loadText">准备出航</strong><p id="desc"></p></div>
+
+
+<script src="./game-Z22GEEA4.js"></script>
+<!-- Three.js
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Environment and textures · Poly Haven CC0 · https://polyhaven.com/license
+-->
+</body></html>

@@ -1,0 +1,139 @@
+{
+  level: 0,
+  all: false,
+  time: 17.108333333333004,
+  done: true,
+  cp: 11,
+  coins: 29,
+  gems: 1,
+  events: {
+    coin: 29,
+    step: 7,
+    jump: 11,
+    double: 12,
+    land: 11,
+    gem: 1,
+    checkpoint: 2,
+    spring: 1,
+    finish: 1
+  }
+}
+{
+  level: 0,
+  all: true,
+  time: 19.508333333332867,
+  done: true,
+  cp: 11,
+  coins: 26,
+  gems: 3,
+  events: {
+    coin: 26,
+    step: 7,
+    jump: 13,
+    double: 14,
+    land: 13,
+    gem: 3,
+    checkpoint: 2,
+    spring: 1,
+    finish: 1
+  }
+}
+{
+  level: 1,
+  all: false,
+  time: 22.86666666666601,
+  done: true,
+  cp: 13,
+  coins: 27,
+  gems: 0,
+  events: {
+    step: 6,
+    coin: 27,
+    jump: 14,
+    double: 18,
+    land: 14,
+    ring: 2,
+    shake: 4,
+    crumble: 4,
+    checkpoint: 2,
+    spring: 1,
+    stomp: 1,
+    shield: 1,
+    finish: 1
+  }
+}
+{
+  level: 1,
+  all: true,
+  time: 26.533333333332468,
+  done: true,
+  cp: 13,
+  coins: 26,
+  gems: 3,
+  events: {
+    step: 8,
+    coin: 26,
+    jump: 17,
+    double: 20,
+    land: 17,
+    ring: 2,
+    shake: 4,
+    gem: 3,
+    crumble: 4,
+    checkpoint: 2,
+    spring: 1,
+    stomp: 1,
+    shield: 1,
+    finish: 1
+  }
+}
+{
+  level: 2,
+  all: false,
+  time: 25.28333333333254,
+  done: true,
+  cp: 13,
+  coins: 37,
+  gems: 0,
+  events: {
+    coin: 37,
+    step: 8,
+    jump: 15,
+    double: 18,
+    hurt: 2,
+    land: 15,
+    shake: 4,
+    crumble: 4,
+    checkpoint: 2,
+    spring: 2,
+    ring: 1,
+    shield: 1,
+    finish: 1
+  }
+}
+{
+  level: 2,
+  all: true,
+  time: 29.283333333332312,
+  done: true,
+  cp: 13,
+  coins: 35,
+  gems: 3,
+  events: {
+    coin: 35,
+    step: 10,
+    jump: 18,
+    double: 21,
+    hurt: 2,
+    land: 18,
+    gem: 3,
+    shake: 4,
+    crumble: 4,
+    checkpoint: 2,
+    spring: 2,
+    ring: 1,
+    shield: 1,
+    finish: 1
+  }
+}
+Recovery, jump, dash and dive OK

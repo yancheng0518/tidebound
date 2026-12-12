@@ -1,0 +1,23 @@
+{
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "load": 525.5925,
+  "ready": 2387.294,
+  "high": {
+    "label": "high",
+    "frames": 612,
+    "fps": 165,
+    "ms50": 6.099999999999454,
+    "ms95": 6.199999999999818,
+    "worst": 6.700000000000728
+  },
+  "low": {
+    "label": "low",
+    "frames": 610,
+    "fps": 165,
+    "ms50": 6.099999999998545,
+    "ms95": 6.200000000000728,
+    "worst": 12.100000000000364
+  },
+  "logs": [],
+  "errors": []
+}

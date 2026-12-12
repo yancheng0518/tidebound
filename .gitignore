@@ -1,0 +1,16 @@
+node_modules/
+.npmcache/
+tests/preview.html
+
+
+# Local test output. Screenshots linked in the project notes are tracked.
+tests/*.jpg
+tests/*-ui.json
+!tests/coast.jpg
+!tests/play-1-1320.jpg
+!tests/play-2-1320.jpg
+!tests/result-0-2.jpg
+!tests/unlock.jpg
+!tests/gold.jpg
+!tests/timeup.jpg
+!tests/msedge-ui.json
